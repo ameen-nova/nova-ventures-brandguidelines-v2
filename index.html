@@ -246,6 +246,7 @@ table.swap td:first-child{color:var(--ash)}
 .paper .bd p+p{margin-top:1.4em}
 .paper .ft{position:absolute;left:10cqw;bottom:8cqw;font-size:1.7cqw;letter-spacing:.4em;color:var(--graphite)}
 .paper .ol{width:62cqw;right:-26cqw;bottom:-24cqw;transform:rotate(-14deg)}
+.lh{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);align-items:start}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .post{aspect-ratio:4/5;border-radius:6px;position:relative;overflow:hidden;container-type:inline-size;box-shadow:0 18px 40px -24px rgba(40,30,20,.5)}
 .post .pl{position:absolute;left:8cqw;top:8cqw;font-size:2.6cqw;letter-spacing:.3em;text-transform:uppercase}
@@ -293,16 +294,67 @@ footer .bot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;m
   .spec,.mask-grid,.type-demo,.cards{grid-template-columns:1fr}
   .ph-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ph-grid figure{grid-column:auto!important;grid-row:auto!important}
+  .ph-grid figure:first-child{grid-column:1/-1!important}
   .meta .hide-s{display:none}
   .hero-ol{width:120vw;right:-70%;top:78%;opacity:.7}
   section.ch{padding:88px 0}
   .scale td.v{display:none}
 }
 @media (max-width:600px){
-  .c2,.c3,.c4,.vers,.cons,.comp,.posts,.values,.pillars,.pairs,.sw-row,.sw-row.n4{grid-template-columns:1fr}
-  .misuse,.stroke-tab{grid-template-columns:repeat(2,minmax(0,1fr))}
-  nav.top ul{display:none}
-  .scale td.k{display:none}
+  body{font-size:16px}
+  .c2,.c3,.c4,.vers,.cons,.comp,.posts,.values,.pillars,.pairs,.sw-row,.lh{grid-template-columns:minmax(0,1fr)}
+  .misuse,.stroke-tab,.sw-row.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section.ch{padding:72px 0}
+  .ch-head{margin-bottom:48px}
+  .block{margin-top:64px}
+  /* nav: star + scrolling chapter row */
+  nav.top .wrap{gap:16px;height:56px}
+  nav.top .brand span{display:none}
+  nav.top.over .brand svg.w{width:96px}
+  nav.top ul{gap:20px;-webkit-mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent);padding:0 24px 0 12px}
+  html{scroll-padding-top:56px}
+  /* logo */
+  .anat{aspect-ratio:auto;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:32px 20px 24px}
+  .anat svg.wm{width:86%;align-self:center;margin-bottom:20px}
+  .anat .pt{position:static}
+  .anat .pt i{width:14px;background:var(--orange)}
+  .vers .tile{aspect-ratio:16/10}
+  .logo-hero svg{width:76%}
+  .minsz{padding:28px 20px;gap:28px}
+  table.files{font-size:14px}
+  table.files td{padding:12px 8px 12px 0}
+  table.files td.pv{width:72px}
+  table.files .pvb{width:64px;height:34px}
+  table.files .pvb svg{height:auto;width:auto;max-width:82%;max-height:20px}
+  .sw-row.n4 > .sw:first-child{grid-column:auto}
+  table.files td:last-child{padding-right:0;text-align:right}
+  table.files th:first-child,table.files th:last-child{font-size:0}
+  table.files .btn{height:32px;padding:0 12px;font-size:13px}
+  /* colour */
+  .sw .chip,.sw-row.n4 .chip{aspect-ratio:16/7}
+  .sw-row.n4 .chip{aspect-ratio:4/3;padding:14px}
+  .sw-row.n4 .sw .info{padding:12px 14px}
+  .sw .chip .nm{font-size:20px}
+  .pair{aspect-ratio:16/9}
+  .ratio div{font-size:11px;padding:10px 8px}
+  /* type */
+  .spec .tile{padding:28px 24px;min-height:0;gap:24px}
+  .scale tr{display:block;border-bottom:1px solid var(--line);padding:16px 0}
+  .scale td{display:block;border:0;padding:0}
+  .scale td.k{display:block;width:auto;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+  .t-h2{font-size:28px}
+  .type-demo{gap:28px}
+  /* archetype */
+  .arch h3.an{margin:56px 0 12px}
+  .arch dl{grid-template-columns:1fr;gap:4px}
+  .arch dd{margin-bottom:12px}
+  /* applications */
+  .lh .stage{display:flex;justify-content:center}
+  .lh .paper{width:78%}
+  table.swap{font-size:15px}
+  table.swap td{padding:14px 16px 14px 0}
+  footer{padding:88px 0 40px}
+  footer .bot{margin-top:72px}
 }
 </style>
 </head>
@@ -864,7 +916,7 @@ footer .bot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;m
 
     <div class="block">
       <span class="label">Letterhead &amp; deck</span>
-      <div class="cols" style="grid-template-columns:minmax(0,.62fr) minmax(0,1fr);align-items:start">
+      <div class="cols lh">
         <div class="stage" style="padding:clamp(20px,3vw,40px)">
           <div class="paper">
             <div class="pi"><div class="hd"><svg viewBox="0 0 642 172"><use href="#wm"/></svg><span>Business<br>Consulting<br>Partners</span></div>
@@ -935,6 +987,8 @@ footer .bot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;m
 const links=[...document.querySelectorAll('nav.top a.n')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('section.ch').forEach(s=>io.observe(s));
+const ul=document.querySelector('nav.top ul');
+new MutationObserver(()=>{const on=ul.querySelector('a.on');if(on&&ul.scrollWidth>ul.clientWidth)ul.scrollTo({left:on.parentElement.offsetLeft-ul.offsetLeft-12,behavior:'smooth'})}).observe(ul,{subtree:true,attributes:true,attributeFilter:['class']});
 const nav=document.querySelector('nav.top');
 new IntersectionObserver(([e])=>nav.classList.toggle('over',e.isIntersecting),{rootMargin:'-64px 0px 0px 0px',threshold:0}).observe(document.getElementById('top'));
 </script>
